@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ivy Shop</title>
+</head>
+<body style="background:#ffe6f2; font-family:Arial; text-align:center; padding:20px">
+<div style="background:white; padding:25px; border-radius:25px">
+<h1>Ivy Shop</h1>
+<p>Enter your access key bhe</p>
+<input id="key" placeholder="XXXX-XXXX-XXXX" style="padding:15px; width:80%; border-radius:12px; text-align:center">
+<br><br>
+<button onclick="check()" style="padding:15px; width:90%; background:#ff5da2; color:white; border:none; border-radius:12px; font-size:18px">Confirm Key</button>
+<br><br>
+<button onclick="freeKey()" style="padding:15px; width:90%; background:#eee; border:none; border-radius:12px">Free Key</button>
+<p id="result"></p>
+</div>
+<script>
+function check(){
+  if(document.getElementById("key").value=="IVY-2026"){
+    document.getElementById("result").innerText="Correct bhe! Welcome!";
+  } else {
+    document.getElementById("result").innerText="Mali yung key bhe, try ulit.";
+  }
+}
+function freeKey(){
+  document.getElementById("result").innerText="Your Free Key: IVY-2026";
+}
+</script>
+</body>
+</html>
