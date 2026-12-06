@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ivy Zombie Game</title>
+<style>
+body{background:#111;color:white;font-family:Arial;text-align:center;padding:10px}
+.box{background:#222;max-width:350px;margin:auto;padding:15px;border-radius:15px}
+#game{background:#0a2a0a;height:400px;position:relative;overflow:hidden;border-radius:10px;border:2px solid #4dff4d}
+.zombie{position:absolute;font-size:40px}
+button{background:#ff2e9a;color:white;border:none;padding:12px 20px;border-radius:10px;font-size:16px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>Ivy Zombie Game</h1>
+<p>Score: <b id="score">0</b> | Lives: <b id="lives">3</b></p>
+<p>Tap mo yung zombie bago sya makababa!</p>
+<div id="game"></div>
+<button onclick="location.reload()">Play Again</button>
+</div>
+<script>
+var score=0;
+var lives=3;
+var over=false;
+function update(){
+document.getElementById("score").innerText=score;
+document.getElementById("lives").innerText=lives;
+}
+function spawn(){
+if(over) return;
+var z=document.createElement("div");
+z.className="zombie";
+z.innerText="🧟";
+z.style.left=Math.random()*80+"%";
+z.style.top="0px";
+document.getElementById("game").appendChild(z);
+var pos=0;
+var move=setInterval(function(){
+pos=pos+3;
+z.style.top=pos+"px";
+if(pos>340){
+clearInterval(move);
+z.remove();
+lives--;
+update();
+if(lives<=0){
+over=true;
+alert("Game Over bhe! Score mo: "+score);
+}
+}
+},50);
+z.onclick=function(){
+score++;
+update();
+clearInterval(move);
+z.remove();
+};
+}
+setInterval(spawn,1000);
+update();
+</script>
+</body>
+  </html>
