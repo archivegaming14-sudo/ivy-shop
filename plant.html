@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ivy Plant Defense</title>
+<style>
+body{background:#1a2b1a;color:white;font-family:Arial;text-align:center;padding:10px}
+.box{background:#222;max-width:360px;margin:auto;padding:12px;border-radius:15px}
+#lanes{margin-top:10px}
+.lane{height:58px;background:#7ec850;border-bottom:2px solid #4a7a2a;position:relative;overflow:hidden;border-radius:5px;margin-bottom:4px}
+.lane:nth-child(even){background:#8fd65a}
+.plant{position:absolute;left:10px;top:5px;font-size:36px}
+.zombie{position:absolute;font-size:36px;top:5px}
+.pea{position:absolute;width:14px;height:14px;background:#2aff2a;border-radius:50%;top:22px}
+button{background:#ff2e9a;color:white;border:none;padding:10px 18px;border-radius:10px;font-size:15px;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>Ivy Plant Defense</h2>
+<p>Sun: <b id="sun">100</b> | Score: <b id="score">0</b></p>
+<p>Tap mo yung lane para magtanim! 50 Sun = 1 halaman</p>
+<div id="lanes"></div>
+<button onclick="location.reload()">Play Again</button>
+</div>
+<script>
+var sun=100;
+var score=0;
+var over=false;
+var lanesEl=document.getElementById("lanes");
+var lanes=[];
+for(var i=0;i<5;i++){
+var d=document.createElement("div");
+d.className="lane";
+lanesEl.appendChild(d);
+(function(idx,el){
+el.onclick=function(){placePlant(idx,el)};
+})(i,d);
+lanes.push({el:d,hasPlant:false,zombies:[],peas:[]});
+}
+function update(){
+document.getElementById("sun").innerText=sun;
+document.getElementById("score").innerText=score;
+}
+function placePlant(idx,el){
+if(over) return;
+if(sun<50){alert("Kulang Sun mo bhe! Wait ka muna");return;}
+if(lanes[idx].hasPlant){alert("May halaman na dito bhe!");return;}
+sun-=50; update();
+lanes[idx].hasPlant=true;
+var p=document.createElement("div");
+p.className="plant"; p.innerText="🌻"; el.appendChild(p);
+setInterval(function(){
+if(over) return;
+if(!lanes[idx].hasPlant) return;
+var peaEl=document.createElement("div");
+peaEl.className="pea";
+el.appendChild(peaEl);
+var pea={el:peaEl,pos:50,move:null};
+lanes[idx].peas.push(pea);
+pea.move=setInterval(function(){
+pea.pos+=6;
+pea.el.style.left=pea.pos+"px";
+for(var z=0;z<lanes[idx].zombies.length;z++){
+var zb=lanes[idx].zombies[z];
+if(Math.abs(pea.pos-zb.pos)<22){
+clearInterval(pea.move);
+pea.el.remove();
+zb.hp--;
+if(zb.hp<=0){
+clearInterval(zb.move);
+zb.el.remove();
+lanes[idx].zombies.splice(z,1);
+score+=10; update();
+}
+return;
+}
+}
+if(pea.pos>340){clearInterval(pea.move);pea.el.remove();}
+},40);
+},900);
+}
+setInterval(function(){
+if(!over){sun+=10;update();}
+},3000);
+setInterval(function(){
+if(over) return;
+var idx=Math.floor(Math.random()*5);
+var lane=lanes[idx];
+var zEl=document.createElement("div");
+zEl.className="zombie"; zEl.innerText="🧟";
+lane.el.appendChild(zEl);
+var zb={el:zEl,pos:320,hp:3,move:null};
+lane.zombies.push(zb);
+zb.move=setInterval(function(){
+zb.pos-=2;
+zb.el.style.left=zb.pos+"px";
+if(zb.pos<5){
+over=true;
+clearInterval(zb.move);
+alert("Naubos na bhe! Zombie nakapasok! Score mo: "+score);
+}
+},50);
+},2200);
+update();
+</script>
+</body>
+  </html>
